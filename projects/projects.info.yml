@@ -1,0 +1,5 @@
+name: 'Projects'
+type: module
+description: 'Модуль добавляет новый тип контента "Проект"'
+core_version_requirement: '^11'
+package: Custom
