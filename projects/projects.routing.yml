@@ -1,0 +1,7 @@
+projects.projects_api:
+  path: '/api/projects'
+  defaults:
+    _controller: '\Drupal\projects\Controller\ProjectsApiController::getProjects'
+    _title: 'Projects API'
+  requirements:
+    _permission: 'access content'
