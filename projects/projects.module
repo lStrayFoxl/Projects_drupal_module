@@ -4,6 +4,7 @@ use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\NodeType;
 use Drupal\projects\Hook\ProjectInstall;
+use Drupal\projects\Hook\ProjectUninstall;
 
 function projects_install(): void {
     ProjectInstall::hook();
@@ -21,21 +22,5 @@ function projects_theme() {
 }
 
 function projects_uninstall(): void {
-    $fields = ['field_project_title', 'field_project_description', 'field_project_image', 'field_project_end_date'];
-    foreach ($fields as $field_name) {
-        $field_config = FieldConfig::loadByName('node', 'project', $field_name);
-        if ($field_config) {
-            $field_config->delete();
-        }
-
-        $field_storage = FieldStorageConfig::loadByName('node', $field_name);
-        if ($field_storage) {
-            $field_storage->delete();
-        }
-    }
-
-    $type = NodeType::load('project');
-    if ($type) {
-        $type->delete();
-    }
+    ProjectUninstall::hook();
 }
