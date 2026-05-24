@@ -75,6 +75,17 @@ function projects_install(): void {
     ])->save();
 }
 
+function projects_theme() {
+    return [
+        'block_recent_projects' => [
+            'template' => 'block_recent_projects',
+            'variables' => [
+                'items' => [],
+            ],
+        ],
+    ];
+}
+
 function projects_uninstall(): void {
     $fields = ['field_project_title', 'field_project_description', 'field_project_image', 'field_project_end_date'];
     foreach ($fields as $field_name) {

@@ -1,0 +1,38 @@
+.block-recent-projects {
+    padding: 80px 0;
+}
+
+.block-recent-projects-cards h2 {
+    text-align: center;
+}
+
+.project-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    max-width: 300px;
+}
+
+.project_img {
+    max-width: 300px;
+    max-height: 300px;
+}
+
+.project_title {
+    margin-top: 15px;
+}
+
+.project_end_date span {
+    font-weight: bold;
+}
+
+@media (max-width: 1199px) {
+    .project-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}

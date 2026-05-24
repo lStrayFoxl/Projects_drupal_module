@@ -1,0 +1,21 @@
+{{ attach_library('projects/style') }}
+
+<div class="block-recent-projects">
+    <div class="container">
+        <div class="block-recent-projects-cards">
+            <h2>Последние проекты</h2>
+            <div class="project-cards">
+                {% for item in items %}
+                    <div class="project-card">
+                        <img class="project_img" src="{{ item.image_url }}" alt="{{ item.title }}">
+                        <h3 class="project_title">{{ item.title }}</h3>
+                        <p class="project_description">{{ item.description }}</p>
+                        <p class="project_end_date">
+                            Окончание проекта: <span>{{ item.end_date }}</span>
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
