@@ -3,76 +3,10 @@
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\NodeType;
+use Drupal\projects\Hook\ProjectInstall;
 
 function projects_install(): void {
-    NodeType::create([
-        'type' => 'project',
-        'name' => 'Проект',
-    ])->save();
-
-    FieldStorageConfig::create([
-        'field_name' => 'field_project_title',
-        'entity_type' => 'node',
-        'type' => 'string',
-    ])->save();
-
-    FieldConfig::create([
-        'field_storage' => FieldStorageConfig::loadByName('node', 'field_project_title'),
-        'bundle' => 'project',
-        'label' => 'Название проекта',
-        'required' => TRUE,
-        'settings' => [],
-        'description' => 'Название проекта',
-    ])->save();
-
-    FieldStorageConfig::create([
-        'field_name' => 'field_project_description',
-        'entity_type' => 'node',
-        'type' => 'text_long',
-    ])->save();
-
-    FieldConfig::create([
-        'field_storage' => FieldStorageConfig::loadByName('node', 'field_project_description'),
-        'bundle' => 'project',
-        'label' => 'Описание проекта',
-        'required' => TRUE,
-        'settings' => [],
-        'description' => 'Краткое описание проекта',
-    ])->save();
-
-    FieldStorageConfig::create([
-        'field_name' => 'field_project_image',
-        'entity_type' => 'node',
-        'type' => 'image',
-    ])->save();
-
-    FieldConfig::create([
-        'field_storage' => FieldStorageConfig::loadByName('node', 'field_project_image'),
-        'bundle' => 'project',
-        'label' => 'Изображение проекта',
-        'required' => TRUE,
-        'settings' => [
-            'file_directory' => './images/projects/',
-            'alt_field' => TRUE,
-            'title_field' => TRUE,
-        ],
-        'description' => 'Изображение проекта',
-    ])->save();
-
-    FieldStorageConfig::create([
-        'field_name' => 'field_project_end_date',
-        'entity_type' => 'node',
-        'type' => 'datetime',
-    ])->save();
-
-    FieldConfig::create([
-        'field_storage' => FieldStorageConfig::loadByName('node', 'field_project_end_date'),
-        'bundle' => 'project',
-        'label' => 'Дата окончания проекта',
-        'required' => TRUE,
-        'settings' => [],
-        'description' => 'Дата окончания проекта',
-    ])->save();
+    ProjectInstall::hook();
 }
 
 function projects_theme() {
