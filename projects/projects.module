@@ -1,8 +1,5 @@
 <?php
 
-use Drupal\field\Entity\FieldConfig;
-use Drupal\field\Entity\FieldStorageConfig;
-use Drupal\node\Entity\NodeType;
 use Drupal\projects\Hook\ProjectInstall;
 use Drupal\projects\Hook\ProjectUninstall;
 
