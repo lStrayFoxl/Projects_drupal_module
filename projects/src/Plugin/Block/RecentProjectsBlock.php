@@ -23,7 +23,7 @@ class RecentProjectsBlock extends BlockBase {
             ->accessCheck(TRUE)
             ->condition('status', 1)
             ->condition('type', 'project')
-            ->sort('created', 'DESC')
+            ->sort('field_project_end_date', 'DESC')
             ->range(0, 3);
 
         $nids = $query->execute();
