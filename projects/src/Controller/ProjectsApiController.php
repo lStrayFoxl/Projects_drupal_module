@@ -21,6 +21,7 @@ class ProjectsApiController extends ControllerBase {
 
         $projects = [];
         foreach ($nodes as $node) {
+            $image_url = '';
             if (!$node->get('field_project_image')->isEmpty()) {
                 $image_file = $node->get('field_project_image')->entity;
                 $image_url = str_replace('public://', '', $image_file->getFileUri());
