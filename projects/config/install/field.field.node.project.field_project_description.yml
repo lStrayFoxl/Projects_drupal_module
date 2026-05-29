@@ -1,0 +1,18 @@
+langcode: ru
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_description
+    - node.type.project
+id: node.project.field_project_description
+field_name: field_project_description
+entity_type: node
+bundle: project
+label: Описание проекта
+description: 'Краткое описание проекта'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

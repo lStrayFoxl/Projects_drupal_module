@@ -1,12 +1,5 @@
 <?php
 
-use Drupal\projects\Hook\ProjectInstall;
-use Drupal\projects\Hook\ProjectUninstall;
-
-function projects_install(): void {
-    ProjectInstall::hook();
-}
-
 function projects_theme() {
     return [
         'block_recent_projects' => [
@@ -16,8 +9,4 @@ function projects_theme() {
             ],
         ],
     ];
-}
-
-function projects_uninstall(): void {
-    ProjectUninstall::hook();
 }

@@ -1,0 +1,23 @@
+langcode: ru
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_image
+    - node.type.project
+  module:
+    - image
+id: node.project.field_project_image
+field_name: field_project_image
+entity_type: node
+bundle: project
+label: Изображение проекта
+description: 'Изображение проекта'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+    file_directory: '/images/projects/'
+    alt_field: true
+    title_field: true
+field_type: image
