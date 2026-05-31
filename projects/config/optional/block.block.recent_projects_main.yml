@@ -1,0 +1,23 @@
+langcode: ru
+status: true
+dependencies:
+  module:
+    - projects
+  theme:
+    - adaptive
+id: recent_projects_main
+theme: adaptive
+plugin: block_recent_projects
+region: content
+weight: 0
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false
+    content_mapping: { }
+settings:
+  id: block_recent_projects
+  label: 'Последние проекты'
+  provider: null
+  label_display: '0'
